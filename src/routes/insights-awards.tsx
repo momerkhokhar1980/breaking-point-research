@@ -36,7 +36,7 @@ const ARTICLES: { id: string; title: string; teaser: string; links: { label: str
   {
     id: "breaking-point-theory",
     title: "Breaking Point Theory",
-    teaser: "Where change gives way — and what leaders can do before it does.",
+    teaser: "Research on diagnosing the point where an organizational change fails.",
     links: [
       { label: "Breaking Point Theory in advisory", target: { kind: "advisory", hash: "breaking-point" } },
       { label: "Change Management", target: { kind: "program", id: "change-management" } },
@@ -72,7 +72,7 @@ const ARTICLES: { id: string; title: string; teaser: string; links: { label: str
   {
     id: "k-ocbpt",
     title: "K-OCBPT Research",
-    teaser: "The theory behind HRO Centra's organizational change work, cited in its 2026 South Asia recognition.",
+    teaser: "Research on diagnosing the point where an organizational change fails, cited in HRO Centra's 2026 South Asia recognition.",
     links: [
       { label: "Change advisory", target: { kind: "advisory", hash: "breaking-point" } },
       { label: "Leadership Essentials", target: { kind: "program", id: "leadership-essentials" } },

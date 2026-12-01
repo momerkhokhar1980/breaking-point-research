@@ -257,8 +257,8 @@ function ContactPage() {
                 senior leaders — backed by execution, HRIS and BI analytics.
               </p>
               <p>
-                His research on change, including Breaking Point Theory and K-OCBPT, underpins the firm's
-                internationally recognised transformation work.
+                His research on diagnosing the point where an organizational change fails — Breaking Point Theory and
+                K-OCBPT — underpins the firm's internationally recognised transformation work.
               </p>
             </div>
             <h3 className="mt-8 font-sans text-xs font-bold tracking-[0.18em] text-leaf-deep uppercase">Credentials</h3>

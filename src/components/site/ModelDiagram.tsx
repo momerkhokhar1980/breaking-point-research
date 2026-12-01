@@ -13,8 +13,8 @@ const STAGES: Node[] = [
 ];
 
 const PILLARS: Node[] = [
-  { id: "bpt", step: "R1", title: "Breaking Point Theory", lines: ["Change management research", "behind our execution work"], detail: "Breaking Point Theory: Omer Younus Khokhar's change-management research. Opens its section on the advisory page.", target: { kind: "advisory", hash: "breaking-point" } },
-  { id: "kocbpt", step: "R2", title: "K-OCBPT", lines: ["Foundational insights recognised", "in the 2026 South Asia awards"], detail: "K-OCBPT: the theory highlighted in HRO Centra's 2026 South Asia recognition. Opens the insights & awards page.", target: { kind: "page", to: "/insights-awards", hash: "k-ocbpt" } },
+  { id: "bpt", step: "R1", title: "Breaking Point Theory", lines: ["Research on diagnosing the point", "where an organizational change fails"], detail: "Breaking Point Theory: research on diagnosing the point where an organizational change fails. Opens its section on the advisory page.", target: { kind: "advisory", hash: "breaking-point" } },
+  { id: "kocbpt", step: "R2", title: "K-OCBPT", lines: ["Diagnosing where change fails;", "cited in the 2026 South Asia awards"], detail: "K-OCBPT: research on diagnosing the point where an organizational change fails, highlighted in HRO Centra's 2026 South Asia recognition. Opens the insights & awards page.", target: { kind: "page", to: "/insights-awards", hash: "k-ocbpt" } },
 ];
 
 const W = 168;

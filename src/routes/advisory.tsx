@@ -139,15 +139,15 @@ function AdvisoryPage() {
               title="Breaking Point Theory"
               lead={
                 <>
-                  Breaking Point Theory is the change-management lens <LinkedInLink>Omer Younus Khokhar</LinkedInLink>{" "}
-                  brings to every restructuring. Change rarely fails on paper; it fails at the point where its demands
-                  outrun what people and structures can absorb.
+                  Breaking Point Theory is <LinkedInLink>Omer Younus Khokhar</LinkedInLink>'s research on diagnosing
+                  the point where an organizational change fails. HRO Centra applies it in every restructuring, together
+                  with K-OCBPT, so that point is found and dealt with before the change reaches it.
                 </>
               }
             />
             <ul className="mt-6 grid gap-3 text-sm text-foreground/85">
               {[
-                "Find where pressure is building — by tier, team and site — before it shows up as resistance or attrition.",
+                "Diagnose where the change is most likely to fail — by tier, team and site — before it shows up as resistance or attrition.",
                 "Act ahead of the breaking point with training, coaching and a re-scoped rollout.",
                 "Keep leaders, supervisors and crews aligned so the change is executed, not just announced.",
               ].map((x) => (
