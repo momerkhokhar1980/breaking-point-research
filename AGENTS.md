@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All inquiry emails are built with `buildMailto` / `inquiryBrief` in `src/lib/site.ts` (primary inbox as recipient, lead on CC); never hand-write a `mailto:`. Why: one place controls recipients and the brief format.
+- Topic, skill and framework mentions link through `TargetLink` / `TopicBadge` (`src/components/site/TargetLink.tsx`) so they deep-link into the catalog (`/training` search params `q`, `cat`, `tier`, `program`) or an advisory section hash. Why: keeps deep links consistent.
+- Catalog and advisory content live in `src/lib/catalog.ts` and `src/lib/advisory.ts`; pages read from them. Why: single source for programs and scope ids.
+- Photos open through `ZoomImage` (click-to-enlarge); image metadata lives in `src/lib/images.ts`, files are CDN pointers in `src/assets`. Why: every photo gets the lightbox and reserved space.
+- Brand rule: FlexiHR is never mentioned anywhere on the site.
