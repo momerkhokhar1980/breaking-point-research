@@ -159,13 +159,13 @@ function Index() {
             </TargetLink>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm min-w-0 lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-xs min-w-0 lg:max-w-sm">
             <div aria-hidden="true" className="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-brand opacity-90" />
             <ZoomImage
-              image={IMAGES.office}
+              image={IMAGES.conference}
               priority
               caption="Omer Younus Khokhar, CHRMP — Principal Lead, HRO Centra"
-              className="aspect-[4/5] w-full rounded-[2rem]"
+              className="aspect-[3/4] w-full rounded-[2rem]"
               imgClassName="object-top"
             />
             <div className="absolute -bottom-5 -left-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lift sm:-left-6">

@@ -231,10 +231,10 @@ function ContactPage() {
         }
         aside={
           <ZoomImage
-            image={IMAGES.office}
+            image={IMAGES.conference}
             priority
             caption="Omer Younus Khokhar, CHRMP — Principal Lead, HRO Centra"
-            className="mx-auto aspect-[4/5] w-full max-w-sm"
+            className="mx-auto aspect-[3/4] w-full max-w-xs"
             imgClassName="object-top"
           />
         }
@@ -285,8 +285,8 @@ function ContactPage() {
           </div>
           <div className="grid min-w-0 grid-cols-2 gap-4">
             <ZoomImage
-              image={IMAGES.conference}
-              caption="Presenting in the conference room"
+              image={IMAGES.office}
+              caption="At his desk in the HRO Centra office"
               className="aspect-[313/594] w-full"
               imgClassName="object-top"
             />
