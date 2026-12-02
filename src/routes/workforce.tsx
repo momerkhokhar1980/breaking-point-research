@@ -50,9 +50,16 @@ const TIER_DETAILS: Tier[] = [
     level: "Floor",
     title: "Blue-Collar Crews & Operators",
     who: "Drivers, crane and heavy-equipment operators, mining, plant and site staff, and helpers.",
-    focus: "Soft skills in clear Urdu & English: teamwork, stress and anger control, safety communication, pre-trip and site discipline, and conflict resolution.",
+    focus:
+      "Soft skills in clear Urdu & English: teamwork, stress and anger control, safety communication, pre-trip and site discipline, and conflict resolution.",
     bilingual: true,
-    programs: ["crew-teamwork", "stress-anger-control", "safety-communication", "pre-trip-site-discipline", "crew-conflict-resolution"],
+    programs: [
+      "crew-teamwork",
+      "stress-anger-control",
+      "safety-communication",
+      "pre-trip-site-discipline",
+      "crew-conflict-resolution",
+    ],
   },
   {
     id: "supervisors",
@@ -68,23 +75,40 @@ const TIER_DETAILS: Tier[] = [
     level: "Office",
     title: "White-Collar Managers & Specialists",
     who: "Department managers, HR teams and professional specialists.",
-    focus: "Communication, emotional intelligence, business and email writing, presentations, KPIs/OKRs, appraisals, hiring and change execution.",
+    focus:
+      "Communication, emotional intelligence, business and email writing, presentations, KPIs/OKRs, appraisals, hiring and change execution.",
     bilingual: false,
-    programs: ["communication-skills", "emotional-intelligence", "business-writing", "presentation-skills", "okrs-kpis", "performance-appraisal", "competency-interviewing", "change-management"],
+    programs: [
+      "communication-skills",
+      "emotional-intelligence",
+      "business-writing",
+      "presentation-skills",
+      "okrs-kpis",
+      "performance-appraisal",
+      "competency-interviewing",
+      "change-management",
+    ],
   },
   {
     id: "leaders",
     level: "Boardroom",
     title: "Senior & C-Suite Leaders",
     who: "Directors, heads of function and the executive team.",
-    focus: "Strategic alignment, leadership coaching, talent and succession, and culture & ESG / Green HR sponsorship.",
+    focus:
+      "Strategic alignment, leadership coaching, talent and succession, and culture & ESG / Green HR sponsorship.",
     bilingual: false,
     programs: ["leadership-essentials", "coaching-mentoring", "culture-building", "green-hr"],
     extra: [{ label: "Succession planning", target: { kind: "advisory", hash: "succession" } }],
   },
 ];
 
-const PHOTOS: { image: SiteImage; title: string; text: string; links: { label: string; target: Target }[]; topic: string }[] = [
+const PHOTOS: {
+  image: SiteImage;
+  title: string;
+  text: string;
+  links: { label: string; target: Target }[];
+  topic: string;
+}[] = [
   {
     image: IMAGES.hall,
     title: "A full hall of site workers",
@@ -100,7 +124,10 @@ const PHOTOS: { image: SiteImage; title: string; text: string; links: { label: s
     title: "Driver safety at the Sherry Associates kick-off",
     text: "Pre-trip checks and on-road discipline for the Magnum ice cream distribution team at Sherry Associates, taught with visual Urdu checklists drivers keep using after the session.",
     links: [
-      { label: "Pre-trip & site discipline", target: { kind: "program", id: "pre-trip-site-discipline" } },
+      {
+        label: "Pre-trip & site discipline",
+        target: { kind: "program", id: "pre-trip-site-discipline" },
+      },
       { label: "Stress & anger control", target: { kind: "program", id: "stress-anger-control" } },
     ],
     topic: "Driver safety and pre-trip discipline session (like the Sherry Associates kick-off)",
@@ -117,6 +144,21 @@ const PHOTOS: { image: SiteImage; title: string; text: string; links: { label: s
   },
 ];
 
+const MORE_PHOTOS: { image: SiteImage; caption: string }[] = [
+  { image: IMAGES.safetyHall, caption: "Safety session for a full hall of site workers" },
+  { image: IMAGES.classroom, caption: "Classroom session for site workers, with Urdu slides" },
+  {
+    image: IMAGES.siteSession,
+    caption: "Working session with a Chinese and Pakistani project team",
+  },
+  { image: IMAGES.siteGroup, caption: "With the project team outside their site office" },
+  {
+    image: IMAGES.busDepot,
+    caption: "On site with a transport operations team at their bus depot",
+  },
+  { image: IMAGES.podium, caption: "Speaking from the podium" },
+];
+
 function WorkforcePage() {
   return (
     <>
@@ -130,15 +172,19 @@ function WorkforcePage() {
               variant="leaf"
               size="lg"
               label="Book Workforce Training"
-              brief={inquiryBrief({ page: PAGE, request: "Book Workforce Training", topic: "Training across all workforce tiers" })}
+              brief={inquiryBrief({
+                page: PAGE,
+                request: "Book Workforce Training",
+                topic: "Training across all workforce tiers",
+              })}
             />
           </>
         }
         aside={
           <ZoomImage
-            image={IMAGES.hall}
+            image={IMAGES.safetyHall}
             priority
-            caption="A training hall of site workers listening to Omer Younus Khokhar"
+            caption="Omer Younus Khokhar addressing a full hall of site workers on safety"
             className="aspect-video w-full"
           />
         }
@@ -152,7 +198,10 @@ function WorkforcePage() {
             lead="Start at the floor and climb. Every skill below opens its matching program in the training catalog."
           />
           <ol className="relative mt-12 grid gap-6">
-            <span aria-hidden="true" className="absolute top-4 bottom-4 left-6 hidden w-0.5 bg-leaf/40 sm:block" />
+            <span
+              aria-hidden="true"
+              className="absolute top-4 bottom-4 left-6 hidden w-0.5 bg-leaf/40 sm:block"
+            />
             {TIER_DETAILS.map((tier, i) => (
               <li key={tier.id} className="relative sm:pl-20">
                 <span
@@ -191,13 +240,18 @@ function WorkforcePage() {
                     <EmailActions
                       size="sm"
                       label="Book this tier"
-                      brief={inquiryBrief({ page: PAGE, request: "Book Workforce Training", topic: tier.title })}
+                      brief={inquiryBrief({
+                        page: PAGE,
+                        request: "Book Workforce Training",
+                        topic: tier.title,
+                      })}
                     />
                     <TargetLink
                       target={{ kind: "tier", id: tier.id }}
                       className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline decoration-leaf/60 underline-offset-4 hover:decoration-leaf"
                     >
-                      All programs for this tier <ArrowRight aria-hidden="true" className="size-4" />
+                      All programs for this tier{" "}
+                      <ArrowRight aria-hidden="true" className="size-4" />
                     </TargetLink>
                   </div>
                 </Card>
@@ -217,7 +271,11 @@ function WorkforcePage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {PHOTOS.map((p) => (
               <Card key={p.title} className="flex flex-col p-4">
-                <ZoomImage image={p.image} caption={p.text} className="aspect-[4/3] w-full rounded-2xl" />
+                <ZoomImage
+                  image={p.image}
+                  caption={p.text}
+                  className="aspect-[4/3] w-full rounded-2xl"
+                />
                 <h3 className="mt-4 text-lg font-semibold text-primary">{p.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -231,11 +289,28 @@ function WorkforcePage() {
                   className="mt-auto pt-5"
                   size="sm"
                   label="Book a session like this"
-                  brief={inquiryBrief({ page: PAGE, request: "Book Workforce Training", topic: p.topic })}
+                  brief={inquiryBrief({
+                    page: PAGE,
+                    request: "Book Workforce Training",
+                    topic: p.topic,
+                  })}
                 />
               </Card>
             ))}
           </div>
+          <h3 className="mt-14 text-2xl font-semibold text-primary">More from recent sessions</h3>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {MORE_PHOTOS.map((p) => (
+              <li key={p.caption} className="min-w-0">
+                <ZoomImage
+                  image={p.image}
+                  caption={p.caption}
+                  className="aspect-[4/3] w-full"
+                />
+                <p className="mt-2 text-sm font-semibold text-foreground/85">{p.caption}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -249,7 +324,11 @@ function WorkforcePage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="sun" size="lg" className="rounded-full">
-              <Link to="/training" search={{ program: "custom", cat: "special" }} hash="program-custom">
+              <Link
+                to="/training"
+                search={{ program: "custom", cat: "special" }}
+                hash="program-custom"
+              >
                 Custom-tailored topic <ArrowRight aria-hidden="true" />
               </Link>
             </Button>

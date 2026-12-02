@@ -1,3 +1,16 @@
+import busDepot from "@/assets/bus-depot-team.jpg.asset.json";
+import cityOffice from "@/assets/omer-city-office-portrait.jpg.asset.json";
+import classroom from "@/assets/workers-classroom-session.jpg.asset.json";
+import dashChange from "@/assets/hr-dashboard-transformation-tracker.jpg.asset.json";
+import dashTraining from "@/assets/hr-dashboard-training-impact.jpg.asset.json";
+import dashWorkforce from "@/assets/hr-dashboard-workforce-overview.jpg.asset.json";
+import globalAward from "@/assets/global-awards-winner-2026-27.png.asset.json";
+import podium from "@/assets/omer-podium-talk.jpg.asset.json";
+import safetyHall from "@/assets/safety-hall-session.jpg.asset.json";
+import siteGroup from "@/assets/site-team-group-photo.jpg.asset.json";
+import siteSession from "@/assets/site-team-session.jpg.asset.json";
+import teamPresentation from "@/assets/omer-team-presentation.png.asset.json";
+import wfMark from "@/assets/wealth-finance-international-mark.png.asset.json";
 import award from "@/assets/south-asia-award-2026.jpg.asset.json";
 import conference from "@/assets/omer-conference-room.png.asset.json";
 import crew from "@/assets/crew-briefing-session.jpg.asset.json";
@@ -57,5 +70,83 @@ export const IMAGES = {
     width: 1600,
     height: 900,
     alt: "A full training hall of site workers listening to Omer Younus Khokhar",
+  },
+  safetyHall: {
+    url: safetyHall.url,
+    width: 1600,
+    height: 900,
+    alt: "Omer Younus Khokhar addressing a full hall of site workers beneath workplace safety banners",
+  },
+  classroom: {
+    url: classroom.url,
+    width: 1600,
+    height: 1200,
+    alt: "Site workers seated in a training room while Omer Younus Khokhar presents from the front",
+  },
+  siteSession: {
+    url: siteSession.url,
+    width: 960,
+    height: 1280,
+    alt: "Omer Younus Khokhar explaining a point to a mixed Chinese and Pakistani project team in a meeting room",
+  },
+  siteGroup: {
+    url: siteGroup.url,
+    width: 1280,
+    height: 960,
+    alt: "Omer Younus Khokhar with a Chinese and Pakistani project team outside their site office after a session",
+  },
+  busDepot: {
+    url: busDepot.url,
+    width: 1600,
+    height: 1200,
+    alt: "Omer Younus Khokhar in a safety vest with a transport operations team at a bus depot",
+  },
+  podium: {
+    url: podium.url,
+    width: 960,
+    height: 1280,
+    alt: "Omer Younus Khokhar speaking from a podium",
+  },
+  cityOffice: {
+    url: cityOffice.url,
+    width: 1024,
+    height: 1024,
+    alt: "Portrait of Omer Younus Khokhar in a dark suit in a bright office",
+  },
+  teamPresentation: {
+    url: teamPresentation.url,
+    width: 313,
+    height: 447,
+    alt: "Omer Younus Khokhar presenting charts to a team around a table",
+  },
+  globalAward: {
+    url: globalAward.url,
+    width: 1722,
+    height: 1710,
+    alt: "Corporate LiveWire Global Awards 2026/27 winner badge",
+  },
+  wfMark: {
+    url: wfMark.url,
+    width: 216,
+    height: 107,
+    alt: "Wealth & Finance International",
+  },
+  dashWorkforce: {
+    url: dashWorkforce.url,
+    width: 1792,
+    height: 1008,
+    alt: "HR dashboard: workforce overview with headcount by tier, workforce mix and attrition trend",
+  },
+  dashTraining: {
+    url: dashTraining.url,
+    width: 1792,
+    height: 1008,
+    alt: "HR dashboard: training impact with hours by program, sessions per month and language split",
+  },
+  dashChange: {
+    url: dashChange.url,
+    width: 1792,
+    height: 1008,
+    alt: "HR dashboard: transformation tracker with rollout by phase, change readiness and performance ratings",
   },
 } satisfies Record<string, SiteImage>;

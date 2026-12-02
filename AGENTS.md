@@ -36,3 +36,5 @@ use the editor.
 - Catalog and advisory content live in `src/lib/catalog.ts` and `src/lib/advisory.ts`; pages read from them. Why: single source for programs and scope ids.
 - Photos open through `ZoomImage` (click-to-enlarge); image metadata lives in `src/lib/images.ts`, files are CDN pointers in `src/assets`. Why: every photo gets the lightbox and reserved space.
 - Brand rule: FlexiHR is never mentioned anywhere on the site.
+- HR dashboard visuals render through `DashboardBand` (`src/components/site/DashboardBand.tsx`), which always labels them as illustrative sample figures. Why: the dashboards are generated illustrations, not client results.
+- Wealth & Finance award wording and links follow the official winner page constant `WF_WINNER_URL` in `src/routes/insights-awards.tsx`. Why: award claims must match the verifiable source.

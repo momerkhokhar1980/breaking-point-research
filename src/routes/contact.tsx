@@ -10,7 +10,13 @@ import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { IMAGES } from "@/lib/images";
 import { buildMailto, SITE, type Brief } from "@/lib/site";
@@ -39,7 +45,14 @@ export const Route = createFileRoute("/contact")({
 const PAGE = "Contact";
 
 const CREDENTIALS = ["CHRMP", "MBA (HRM)", "BBA (Hons.)", "Data Analyst with AI"];
-const COMPANIES = ["HRO Centra", "ADCR", "RingTech BPO", "Organic Apparels", "Retail Oxygen", "National Cycle Industries"];
+const COMPANIES = [
+  "HRO Centra",
+  "ADCR",
+  "RingTech BPO",
+  "Organic Apparels",
+  "Retail Oxygen",
+  "National Cycle Industries",
+];
 
 const INTERESTS = [
   "Workforce training: blue-collar crews & operators",
@@ -66,7 +79,15 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const EMPTY: FormValues = { name: "", organisation: "", email: "", phone: "", interest: "", teamSize: "", message: "" };
+const EMPTY: FormValues = {
+  name: "",
+  organisation: "",
+  email: "",
+  phone: "",
+  interest: "",
+  teamSize: "",
+  message: "",
+};
 
 function toBrief(v: FormValues): Brief {
   const lines = [
@@ -84,13 +105,17 @@ function toBrief(v: FormValues): Brief {
     "",
     "Sent from: Contact page (hrocentra.com)",
   ];
-  return { subject: `Inquiry: ${v.interest || "HRO Centra services"} | HRO Centra`, body: lines.join("\n") };
+  return {
+    subject: `Inquiry: ${v.interest || "HRO Centra services"} | HRO Centra`,
+    body: lines.join("\n"),
+  };
 }
 
 function InquiryForm() {
   const [values, setValues] = useState<FormValues>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
-  const set = (key: keyof FormValues) => (value: string) => setValues((prev) => ({ ...prev, [key]: value }));
+  const set = (key: keyof FormValues) => (value: string) =>
+    setValues((prev) => ({ ...prev, [key]: value }));
   const brief = toBrief(values);
 
   const validate = (): boolean => {
@@ -113,7 +138,11 @@ function InquiryForm() {
     if (validate()) window.location.href = buildMailto(brief);
   };
 
-  const field = (key: keyof FormValues, label: string, props: { type?: string; autoComplete?: string } = {}) => (
+  const field = (
+    key: keyof FormValues,
+    label: string,
+    props: { type?: string; autoComplete?: string } = {},
+  ) => (
     <div className="grid gap-1.5">
       <Label htmlFor={`f-${key}`}>{label}</Label>
       <Input
@@ -130,7 +159,11 @@ function InquiryForm() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <form onSubmit={onSubmit} noValidate className="min-w-0 rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="min-w-0 rounded-3xl border border-border bg-card p-6 shadow-soft"
+      >
         <div className="grid gap-4 sm:grid-cols-2">
           {field("name", "Your name", { autoComplete: "name" })}
           {field("organisation", "Organisation (optional)", { autoComplete: "organization" })}
@@ -139,7 +172,11 @@ function InquiryForm() {
           <div className="grid gap-1.5">
             <Label htmlFor="f-interest">I am interested in</Label>
             <Select value={values.interest} onValueChange={set("interest")}>
-              <SelectTrigger id="f-interest" aria-invalid={Boolean(errors.interest)} className="rounded-xl bg-card">
+              <SelectTrigger
+                id="f-interest"
+                aria-invalid={Boolean(errors.interest)}
+                className="rounded-xl bg-card"
+              >
                 <SelectValue placeholder="Choose a topic" />
               </SelectTrigger>
               <SelectContent>
@@ -150,7 +187,9 @@ function InquiryForm() {
                 ))}
               </SelectContent>
             </Select>
-            {errors.interest ? <p className="text-xs font-semibold text-destructive">{errors.interest}</p> : null}
+            {errors.interest ? (
+              <p className="text-xs font-semibold text-destructive">{errors.interest}</p>
+            ) : null}
           </div>
           {field("teamSize", "Team size / cohort (optional)")}
         </div>
@@ -165,7 +204,9 @@ function InquiryForm() {
             aria-invalid={Boolean(errors.message)}
             className="rounded-xl bg-card"
           />
-          {errors.message ? <p className="text-xs font-semibold text-destructive">{errors.message}</p> : null}
+          {errors.message ? (
+            <p className="text-xs font-semibold text-destructive">{errors.message}</p>
+          ) : null}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button type="submit" variant="leaf" size="lg" className="rounded-full">
@@ -184,8 +225,8 @@ function InquiryForm() {
           </Button>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Nothing is sent from this page. Your email app opens with the message ready to send to {SITE.emailPrimary}, with{" "}
-          {SITE.emailLead} on CC.
+          Nothing is sent from this page. Your email app opens with the message ready to send to{" "}
+          {SITE.emailPrimary}, with {SITE.emailLead} on CC.
         </p>
       </form>
 
@@ -211,8 +252,9 @@ function ContactPage() {
         title="Omer Younus Khokhar, CHRMP"
         lead={
           <>
-            Senior Consultant and Principal Trainer at HRO Centra, with nearly 24 years of HR and operations leadership.
-            Connect on <LinkedInLink icon>LinkedIn</LinkedInLink> or reach the Islamabad office directly below.
+            Senior Consultant and Principal Trainer at HRO Centra, with nearly 24 years of HR and
+            operations leadership. Connect on <LinkedInLink icon>LinkedIn</LinkedInLink> or reach
+            the Islamabad office directly below.
           </>
         }
         actions={
@@ -247,21 +289,25 @@ function ContactPage() {
             <SectionHeading eyebrow="Leadership" title="From the plant floor to the boardroom" />
             <div className="mt-5 grid gap-4 text-base leading-relaxed text-foreground/85">
               <p>
-                Omer leads HRO Centra, the Center Of Workforce Excellence, and personally delivers its training and
-                consulting work. His career spans HR and operations leadership across {COMPANIES.slice(0, -1).join(", ")}{" "}
-                and {COMPANIES.at(-1)}.
+                Omer leads HRO Centra, the Center Of Workforce Excellence, and personally delivers
+                its training and consulting work. His career spans HR and operations leadership
+                across {COMPANIES.slice(0, -1).join(", ")} and {COMPANIES.at(-1)}.
               </p>
               <p>
-                He is one of the rare consultants who covers all employee categories: soft skills for blue-collar
-                operators and drivers in Urdu & English, development for supervisors and managers, and coaching for
-                senior leaders — backed by execution, HRIS and BI analytics.
+                He is one of the rare consultants who covers all employee categories: soft skills
+                for blue-collar operators and drivers in Urdu & English, development for supervisors
+                and managers, and coaching for senior leaders — backed by execution, HRIS and BI
+                analytics.
               </p>
               <p>
-                His research on diagnosing the point where an organizational change fails — Breaking Point Theory and
-                K-OCBPT — underpins the firm's internationally recognised transformation work.
+                His research on diagnosing the point where an organizational change fails — Breaking
+                Point Theory and K-OCBPT — underpins the firm's internationally recognised
+                transformation work.
               </p>
             </div>
-            <h3 className="mt-8 font-sans text-xs font-bold tracking-[0.18em] text-leaf-deep uppercase">Credentials</h3>
+            <h3 className="mt-8 font-sans text-xs font-bold tracking-[0.18em] text-leaf-deep uppercase">
+              Credentials
+            </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {CREDENTIALS.map((c) => (
                 <li key={c}>
@@ -278,12 +324,18 @@ function ContactPage() {
             </ul>
             <div className="mt-6 flex flex-wrap gap-2">
               <TopicBadge target={{ kind: "page", to: "/workforce" }}>Workforce tiers</TopicBadge>
-              <TopicBadge target={{ kind: "page", to: "/training", hash: "catalog" }}>Training catalog</TopicBadge>
-              <TopicBadge target={{ kind: "advisory", hash: "breaking-point" }}>Breaking Point Theory</TopicBadge>
-              <TopicBadge target={{ kind: "page", to: "/insights-awards", hash: "awards" }}>UK awards</TopicBadge>
+              <TopicBadge target={{ kind: "page", to: "/training", hash: "catalog" }}>
+                Training catalog
+              </TopicBadge>
+              <TopicBadge target={{ kind: "advisory", hash: "breaking-point" }}>
+                Breaking Point Theory
+              </TopicBadge>
+              <TopicBadge target={{ kind: "page", to: "/insights-awards", hash: "awards" }}>
+                UK awards
+              </TopicBadge>
             </div>
           </div>
-          <div className="grid min-w-0 grid-cols-2 gap-4">
+          <div className="grid min-w-0 grid-cols-2 content-start gap-4 sm:grid-cols-3">
             <ZoomImage
               image={IMAGES.office}
               caption="At his desk in the HRO Centra office"
@@ -293,6 +345,11 @@ function ContactPage() {
             <ZoomImage
               image={IMAGES.plaques}
               caption="In the office, beside plaques and awards"
+              className="aspect-[313/594] w-full"
+            />
+            <ZoomImage
+              image={IMAGES.podium}
+              caption="Omer Younus Khokhar speaking from the podium"
               className="aspect-[313/594] w-full"
             />
           </div>

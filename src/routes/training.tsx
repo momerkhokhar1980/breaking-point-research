@@ -6,6 +6,7 @@ import { GreenRoadmap, GreenRoiEstimator } from "@/components/site/GreenHr";
 import { LeafDot } from "@/components/site/Leaf";
 import { Card, Container, Eyebrow, PageHero, SectionHeading } from "@/components/site/Section";
 import { TopicBadge } from "@/components/site/TargetLink";
+import { DashboardBand } from "@/components/site/DashboardBand";
 import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,10 +59,31 @@ export const Route = createFileRoute("/training")({
 
 const PAGE = "Training Catalog";
 
-const DELIVERY = ["Interactive sessions", "Real company examples", "Case studies & exercises", "Practical HR templates", "Assessments & certificates"];
-const WHY = ["2-day training workshops", "15+ companies transformed", "Measurable business outcomes", "Compliance-focused", "Practical, not theoretical", "Industry-wide expertise"];
+const DELIVERY = [
+  "Interactive sessions",
+  "Real company examples",
+  "Case studies & exercises",
+  "Practical HR templates",
+  "Assessments & certificates",
+];
+const WHY = [
+  "2-day training workshops",
+  "15+ companies transformed",
+  "Measurable business outcomes",
+  "Compliance-focused",
+  "Practical, not theoretical",
+  "Industry-wide expertise",
+];
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -104,17 +126,20 @@ function TrainingPage() {
             variant="leaf"
             size="lg"
             label="Request Custom Proposal"
-            brief={inquiryBrief({ page: PAGE, request: "Request Custom Proposal", topic: "A tailored training plan" })}
+            brief={inquiryBrief({
+              page: PAGE,
+              request: "Request Custom Proposal",
+              topic: "A tailored training plan",
+            })}
           />
         }
         aside={
           <div className="mx-auto max-w-[17rem]">
             <ZoomImage
-              image={IMAGES.conference}
+              image={IMAGES.teamPresentation}
               priority
               caption="Omer Younus Khokhar, CHRMP — principal trainer"
-              className="aspect-[313/594] w-full"
-              imgClassName="object-top"
+              className="aspect-[313/447] w-full"
             />
           </div>
         }
@@ -131,7 +156,10 @@ function TrainingPage() {
 
           <div className="mt-8 rounded-3xl border border-border bg-mint p-5">
             <div className="relative">
-              <Search aria-hidden="true" className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search
+                aria-hidden="true"
+                className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+              />
               <Input
                 type="search"
                 aria-label="Search programs"
@@ -146,17 +174,29 @@ function TrainingPage() {
                 All categories
               </Chip>
               {CATEGORIES.map((c) => (
-                <Chip key={c.id} active={search.cat === c.id} onClick={() => update({ cat: search.cat === c.id ? undefined : c.id })}>
+                <Chip
+                  key={c.id}
+                  active={search.cat === c.id}
+                  onClick={() => update({ cat: search.cat === c.id ? undefined : c.id })}
+                >
                   {c.label}
                 </Chip>
               ))}
             </div>
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by employee tier">
+            <div
+              className="mt-3 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter by employee tier"
+            >
               <Chip active={!search.tier} onClick={() => update({ tier: undefined })}>
                 All tiers
               </Chip>
               {TIERS.map((t) => (
-                <Chip key={t.id} active={search.tier === t.id} onClick={() => update({ tier: search.tier === t.id ? undefined : t.id })}>
+                <Chip
+                  key={t.id}
+                  active={search.tier === t.id}
+                  onClick={() => update({ tier: search.tier === t.id ? undefined : t.id })}
+                >
                   {t.short}
                 </Chip>
               ))}
@@ -183,9 +223,12 @@ function TrainingPage() {
 
           {results.length === 0 ? (
             <Card className="mt-6 text-center">
-              <h3 className="text-xl font-semibold text-primary">No listed program matches that yet</h3>
+              <h3 className="text-xl font-semibold text-primary">
+                No listed program matches that yet
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Every HRO Centra topic can be custom-built. Tell us what you need and we will scope it.
+                Every HRO Centra topic can be custom-built. Tell us what you need and we will scope
+                it.
               </p>
               <EmailActions
                 className="mt-5 justify-center"
@@ -221,19 +264,30 @@ function TrainingPage() {
                         </span>
                       ) : null}
                       {selected ? (
-                        <span className="rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold text-foreground">Selected</span>
+                        <span className="rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold text-foreground">
+                          Selected
+                        </span>
                       ) : null}
                     </div>
-                    <h3 className="mt-3 text-lg leading-snug font-semibold text-primary">{p.title}</h3>
+                    <h3 className="mt-3 text-lg leading-snug font-semibold text-primary">
+                      {p.title}
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
                     <p className="mt-3 text-xs font-semibold text-leaf-deep">
-                      For: {p.tiers.length === TIERS.length ? "All tiers" : p.tiers.map((t) => TIERS.find((x) => x.id === t)?.short).join(", ")}
+                      For:{" "}
+                      {p.tiers.length === TIERS.length
+                        ? "All tiers"
+                        : p.tiers.map((t) => TIERS.find((x) => x.id === t)?.short).join(", ")}
                     </p>
                     <EmailActions
                       className="mt-auto pt-5"
                       size="sm"
                       label="Request Custom Scope & Pricing"
-                      brief={inquiryBrief({ page: PAGE, request: "Request Custom Scope & Pricing", topic: p.title })}
+                      brief={inquiryBrief({
+                        page: PAGE,
+                        request: "Request Custom Scope & Pricing",
+                        topic: p.title,
+                      })}
                     />
                   </li>
                 );
@@ -255,23 +309,33 @@ function TrainingPage() {
             <div className="min-w-0">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Card className="p-5">
-                  <p className="text-xs font-bold tracking-[0.16em] text-leaf-deep uppercase">Workshop day 1</p>
+                  <p className="text-xs font-bold tracking-[0.16em] text-leaf-deep uppercase">
+                    Workshop day 1
+                  </p>
                   <h3 className="mt-1 text-lg font-semibold text-primary">Principles & baseline</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    What Green HR means for your sector, and where your HR processes use paper, energy and travel today.
+                    What Green HR means for your sector, and where your HR processes use paper,
+                    energy and travel today.
                   </p>
                 </Card>
                 <Card className="p-5">
-                  <p className="text-xs font-bold tracking-[0.16em] text-leaf-deep uppercase">Workshop day 2</p>
-                  <h3 className="mt-1 text-lg font-semibold text-primary">Practices & action plan</h3>
+                  <p className="text-xs font-bold tracking-[0.16em] text-leaf-deep uppercase">
+                    Workshop day 2
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold text-primary">
+                    Practices & action plan
+                  </h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Green hiring, onboarding, policies and engagement — ending with your own 90-day plan.
+                    Green hiring, onboarding, policies and engagement — ending with your own 90-day
+                    plan.
                   </p>
                 </Card>
               </div>
               <div className="mt-6 rounded-3xl border border-border bg-card p-5 shadow-soft">
                 <h3 className="text-xl font-semibold text-primary">90-day roadmap</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Select a phase to see what happens in it.</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Select a phase to see what happens in it.
+                </p>
                 <div className="mt-3">
                   <GreenRoadmap />
                 </div>
@@ -291,8 +355,12 @@ function TrainingPage() {
                 />
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <TopicBadge target={{ kind: "program", id: "culture-building" }}>Workplace Culture Building</TopicBadge>
-                <TopicBadge target={{ kind: "program", id: "digital-hr" }}>Digital HR Transformation</TopicBadge>
+                <TopicBadge target={{ kind: "program", id: "culture-building" }}>
+                  Workplace Culture Building
+                </TopicBadge>
+                <TopicBadge target={{ kind: "program", id: "digital-hr" }}>
+                  Digital HR Transformation
+                </TopicBadge>
               </div>
             </div>
           </div>
@@ -305,7 +373,9 @@ function TrainingPage() {
           <Card id="posh" className="border-primary/20">
             <Eyebrow>Special program</Eyebrow>
             <h2 className="mt-3 text-2xl font-semibold text-primary">POSH Compliance</h2>
-            <p className="mt-1 text-sm font-semibold text-foreground/80">Prevention of Sexual Harassment at Workplace</p>
+            <p className="mt-1 text-sm font-semibold text-foreground/80">
+              Prevention of Sexual Harassment at Workplace
+            </p>
             <ul className="mt-4 grid gap-2 text-sm text-muted-foreground">
               {[
                 "Awareness sessions for employees at every tier",
@@ -320,8 +390,12 @@ function TrainingPage() {
               ))}
             </ul>
             <div className="mt-4 flex flex-wrap gap-2">
-              <TopicBadge target={{ kind: "program", id: "workplace-harassment" }}>Workplace Harassment</TopicBadge>
-              <TopicBadge target={{ kind: "advisory", hash: "labor-compliance" }}>Labor compliance advisory</TopicBadge>
+              <TopicBadge target={{ kind: "program", id: "workplace-harassment" }}>
+                Workplace Harassment
+              </TopicBadge>
+              <TopicBadge target={{ kind: "advisory", hash: "labor-compliance" }}>
+                Labor compliance advisory
+              </TopicBadge>
             </div>
             <EmailActions
               className="mt-6 border-t border-border pt-5"
@@ -334,22 +408,45 @@ function TrainingPage() {
             />
           </Card>
 
-          <div id="custom" className="scroll-mt-28 rounded-3xl bg-brand p-8 text-primary-foreground shadow-lift">
-            <p className="text-xs font-bold tracking-[0.18em] text-sun uppercase">Custom topic & flexible pricing</p>
-            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">Can't see your exact challenge? We'll build the program around it.</h2>
+          <div
+            id="custom"
+            className="scroll-mt-28 rounded-3xl bg-brand p-8 text-primary-foreground shadow-lift"
+          >
+            <p className="text-xs font-bold tracking-[0.18em] text-sun uppercase">
+              Custom topic & flexible pricing
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
+              Can't see your exact challenge? We'll build the program around it.
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-primary-foreground/90">
-              Topics are 100% custom-tailored, and pricing flexes with your budget, cohort size, duration and phased
-              rollout.
+              Topics are 100% custom-tailored, and pricing flexes with your budget, cohort size,
+              duration and phased rollout.
             </p>
             <EmailActions
               className="mt-6"
               variant="sun"
               label="Request Custom Topic & Pricing"
-              brief={inquiryBrief({ page: PAGE, request: "Request Custom Scope & Pricing", topic: "Custom-Tailored Topic" })}
+              brief={inquiryBrief({
+                page: PAGE,
+                request: "Request Custom Scope & Pricing",
+                topic: "Custom-Tailored Topic",
+              })}
             />
           </div>
         </Container>
       </section>
+
+      <DashboardBand
+        image={IMAGES.dashTraining}
+        eyebrow="HR dashboards"
+        title="See what the training changed"
+        lead="Every program can report back on a dashboard: hours delivered, people trained, completion and satisfaction, split by program and language."
+      >
+        <TopicBadge target={{ kind: "program", id: "hr-analytics" }}>
+          HR Analytics Training
+        </TopicBadge>
+        <TopicBadge target={{ kind: "cat", id: "hr-systems" }}>HR systems catalog</TopicBadge>
+      </DashboardBand>
 
       {/* Delivery */}
       <section className="pb-4">
@@ -360,17 +457,26 @@ function TrainingPage() {
             className="aspect-[998/557] w-full"
           />
           <div className="min-w-0">
-            <SectionHeading eyebrow="How we deliver" title="Built for the room, not for the slide deck" />
+            <SectionHeading
+              eyebrow="How we deliver"
+              title="Built for the room, not for the slide deck"
+            />
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {DELIVERY.map((d) => (
-                <li key={d} className="flex items-center gap-2 text-sm font-semibold text-foreground/85">
+                <li
+                  key={d}
+                  className="flex items-center gap-2 text-sm font-semibold text-foreground/85"
+                >
                   <LeafDot /> {d}
                 </li>
               ))}
             </ul>
             <ul className="mt-6 flex flex-wrap gap-2">
               {WHY.map((w) => (
-                <li key={w} className="rounded-full border border-sun/60 bg-glow px-3 py-1.5 text-xs font-bold text-foreground">
+                <li
+                  key={w}
+                  className="rounded-full border border-sun/60 bg-glow px-3 py-1.5 text-xs font-bold text-foreground"
+                >
                   {w}
                 </li>
               ))}

@@ -21,7 +21,8 @@ export const Route = createFileRoute("/insights-awards")({
       { property: "og:title", content: "LinkedIn Articles & UK Awards — HRO Centra" },
       {
         property: "og:description",
-        content: "Articles on change, people gaps and Green HR, plus awards from Corporate Wire and Wealth & Finance International.",
+        content:
+          "Articles on change, people gaps and Green HR, plus awards from Corporate LiveWire and Wealth & Finance International.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,13 +33,21 @@ export const Route = createFileRoute("/insights-awards")({
 
 const PAGE = "Insights & Awards";
 
-const ARTICLES: { id: string; title: string; teaser: string; links: { label: string; target: Target }[] }[] = [
+const ARTICLES: {
+  id: string;
+  title: string;
+  teaser: string;
+  links: { label: string; target: Target }[];
+}[] = [
   {
     id: "breaking-point-theory",
     title: "Breaking Point Theory",
     teaser: "Research on diagnosing the point where an organizational change fails.",
     links: [
-      { label: "Breaking Point Theory in advisory", target: { kind: "advisory", hash: "breaking-point" } },
+      {
+        label: "Breaking Point Theory in advisory",
+        target: { kind: "advisory", hash: "breaking-point" },
+      },
       { label: "Change Management", target: { kind: "program", id: "change-management" } },
     ],
   },
@@ -72,7 +81,8 @@ const ARTICLES: { id: string; title: string; teaser: string; links: { label: str
   {
     id: "k-ocbpt",
     title: "K-OCBPT Research",
-    teaser: "Research on diagnosing the point where an organizational change fails, cited in HRO Centra's 2026 South Asia recognition.",
+    teaser:
+      "Research on diagnosing the point where an organizational change fails, cited in HRO Centra's 2026 South Asia recognition.",
     links: [
       { label: "Change advisory", target: { kind: "advisory", hash: "breaking-point" } },
       { label: "Leadership Essentials", target: { kind: "program", id: "leadership-essentials" } },
@@ -80,30 +90,33 @@ const ARTICLES: { id: string; title: string; teaser: string; links: { label: str
   },
 ];
 
+/** Official Wealth & Finance International winner page for HRO Centra. */
+const WF_WINNER_URL = "https://wealthandfinance.digital/winners/hro-centra/";
+
 const AWARDS = [
   {
     year: "2026–27",
-    body: "Corporate Wire (UK)",
+    body: "Corporate LiveWire Global Awards (UK)",
     title: "Best HR Consultant Category (HRO Centra – Pakistan)",
-    url: "https://www.corporatewire.com/",
+    url: "https://www.corporatelivewire.com/",
   },
   {
     year: "2026",
     body: "Wealth & Finance International (UK)",
-    title: "Best Execution-Based HR Transformation Consultancy – South Asia",
-    url: "https://www.wealthandfinance-news.com/",
+    title: "Best Execution-Based HR Transformation Consultancy 2026 – South Asia",
+    url: WF_WINNER_URL,
   },
   {
     year: "2026",
     body: "Wealth & Finance International (UK)",
-    title: "Excellence in Organizational Change Management – South Asia",
-    url: "https://www.wealthandfinance-news.com/",
+    title: "Excellence Award in Organisational Change Management 2026 – South Asia",
+    url: WF_WINNER_URL,
   },
   {
     year: "2024",
     body: "Wealth & Finance International (UK)",
     title: "Most Client-Focused HR Consultant – Pakistan",
-    url: "https://www.wealthandfinance-news.com/",
+    url: WF_WINNER_URL,
   },
 ];
 
@@ -116,8 +129,8 @@ function InsightsPage() {
         lead={
           <>
             Read <LinkedInLink articles>the LinkedIn articles</LinkedInLink> by{" "}
-            <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink>, and see the four international awards HRO Centra
-            has received from UK publications.
+            <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink>, and see the four international
+            awards HRO Centra has received from UK publications.
           </>
         }
         actions={
@@ -180,14 +193,22 @@ function InsightsPage() {
             ))}
             <div className="flex flex-col justify-between rounded-3xl bg-brand p-6 text-primary-foreground shadow-lift">
               <div>
-                <h3 className="text-xl font-semibold">Want this thinking applied to your organisation?</h3>
-                <p className="mt-2 text-sm text-primary-foreground/90">Start with a conversation about your change agenda.</p>
+                <h3 className="text-xl font-semibold">
+                  Want this thinking applied to your organisation?
+                </h3>
+                <p className="mt-2 text-sm text-primary-foreground/90">
+                  Start with a conversation about your change agenda.
+                </p>
               </div>
               <EmailActions
                 className="mt-6"
                 variant="sun"
                 label="Book Consultation"
-                brief={inquiryBrief({ page: PAGE, request: "Book Consultation", topic: "Applying HRO Centra's change research" })}
+                brief={inquiryBrief({
+                  page: PAGE,
+                  request: "Book Consultation",
+                  topic: "Applying HRO Centra's change research",
+                })}
               />
             </div>
           </div>
@@ -225,24 +246,58 @@ function InsightsPage() {
                         <span className="block text-xs font-bold tracking-wide text-leaf-deep uppercase">
                           {a.year} · {a.body}
                         </span>
-                        <span className="mt-0.5 block font-display text-lg leading-snug font-semibold text-primary">{a.title}</span>
+                        <span className="mt-0.5 block font-display text-lg leading-snug font-semibold text-primary">
+                          {a.title}
+                        </span>
                       </span>
                       <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-primary" />
                     </a>
                   </li>
                 ))}
               </ol>
+              <a
+                href={WF_WINNER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-primary/30 bg-card p-4 shadow-soft transition-colors hover:border-primary"
+              >
+                <img
+                  src={IMAGES.wfMark.url}
+                  alt={IMAGES.wfMark.alt}
+                  width={IMAGES.wfMark.width}
+                  height={IMAGES.wfMark.height}
+                  loading="lazy"
+                  className="h-12 w-auto rounded-lg"
+                />
+                <span className="min-w-0 text-sm font-semibold text-primary">
+                  Verify the awards on the official Wealth & Finance International winners page
+                </span>
+                <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              </a>
             </div>
-            <div className="min-w-0">
-              <ZoomImage
-                image={IMAGES.plaques}
-                caption="Omer Younus Khokhar in his office, beside plaques and awards"
-                className="aspect-[3/4] w-full"
-              />
-              <p className="mt-4 text-sm text-foreground/80">
-                <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink> — Senior Consultant and Principal Trainer, HRO
-                Centra.
-              </p>
+            <div className="grid min-w-0 content-start gap-6">
+              <div className="min-w-0">
+                <ZoomImage
+                  image={IMAGES.globalAward}
+                  caption="Corporate LiveWire Global Awards 2026/27 — Winner"
+                  className="mx-auto aspect-square w-full max-w-xs border-0 bg-transparent shadow-none"
+                  imgClassName="object-contain"
+                />
+                <p className="mt-3 text-center text-sm font-semibold text-primary">
+                  Corporate LiveWire Global Awards 2026/27 — Winner
+                </p>
+              </div>
+              <div className="min-w-0">
+                <ZoomImage
+                  image={IMAGES.plaques}
+                  caption="Omer Younus Khokhar in his office, beside plaques and awards"
+                  className="aspect-[3/4] w-full"
+                />
+                <p className="mt-4 text-sm text-foreground/80">
+                  <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink> — Senior Consultant and
+                  Principal Trainer, HRO Centra.
+                </p>
+              </div>
             </div>
           </div>
         </Container>

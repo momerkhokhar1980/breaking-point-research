@@ -3,6 +3,7 @@ import { ArrowRight, Award, BarChart3, HardHat, PencilRuler, Wallet } from "luci
 import type { ReactNode } from "react";
 
 import { EmailActions, LinkedInLink } from "@/components/site/EmailActions";
+import { DashboardBand } from "@/components/site/DashboardBand";
 import { LeafDot, LeafSprig } from "@/components/site/Leaf";
 import { ModelDiagram } from "@/components/site/ModelDiagram";
 import { Card, Container, Eyebrow, SectionHeading } from "@/components/site/Section";
@@ -39,7 +40,14 @@ export const Route = createFileRoute("/")({
 
 const PAGE = "Home";
 
-const COMPANIES = ["HRO Centra", "ADCR", "RingTech BPO", "Organic Apparels", "Retail Oxygen", "National Cycle Industries"];
+const COMPANIES = [
+  "HRO Centra",
+  "ADCR",
+  "RingTech BPO",
+  "Organic Apparels",
+  "Retail Oxygen",
+  "National Cycle Industries",
+];
 
 type Pillar = {
   icon: ReactNode;
@@ -128,16 +136,29 @@ function Index() {
               Equipping People.
               <span className="block text-leaf-deep">Empowering Leaders.</span>
               <span className="block">
-                Enhancing <span className="relative whitespace-nowrap">Performance.
-                  <svg viewBox="0 0 200 12" aria-hidden="true" className="absolute -bottom-2 left-0 h-3 w-full">
-                    <path d="M2 9 C50 2 150 2 198 8" fill="none" stroke="var(--sun)" strokeWidth="4" strokeLinecap="round" />
+                Enhancing{" "}
+                <span className="relative whitespace-nowrap">
+                  Performance.
+                  <svg
+                    viewBox="0 0 200 12"
+                    aria-hidden="true"
+                    className="absolute -bottom-2 left-0 h-3 w-full"
+                  >
+                    <path
+                      d="M2 9 C50 2 150 2 198 8"
+                      fill="none"
+                      stroke="var(--sun)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </span>
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Execution-based HR transformation and workforce training for every employee tier — from the plant floor to
-              the boardroom — led by <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink>.
+              Execution-based HR transformation and workforce training for every employee tier —
+              from the plant floor to the boardroom — led by{" "}
+              <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink>.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <EmailActions brief={consult} label="Book Consultation" variant="leaf" size="lg" />
@@ -155,12 +176,17 @@ function Index() {
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sun">
                 <Award aria-hidden="true" className="size-4" />
               </span>
-              <span className="min-w-0">2026 South Asia winner — Wealth & Finance International (UK)</span>
+              <span className="min-w-0">
+                2026 South Asia winner — Wealth & Finance International (UK)
+              </span>
             </TargetLink>
           </div>
 
           <div className="relative mx-auto w-full max-w-xs min-w-0 lg:max-w-sm">
-            <div aria-hidden="true" className="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-brand opacity-90" />
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-brand opacity-90"
+            />
             <ZoomImage
               image={IMAGES.conference}
               priority
@@ -170,7 +196,9 @@ function Index() {
             />
             <div className="absolute -bottom-5 -left-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lift sm:-left-6">
               <p className="font-display text-2xl font-semibold text-primary">Nearly 24 years</p>
-              <p className="text-xs font-semibold text-muted-foreground">of HR & operations leadership</p>
+              <p className="text-xs font-semibold text-muted-foreground">
+                of HR & operations leadership
+              </p>
             </div>
           </div>
         </Container>
@@ -180,7 +208,9 @@ function Index() {
       <section className="py-16 sm:py-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div className="relative overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground shadow-lift">
-            <p className="font-display text-8xl leading-none font-semibold text-sun sm:text-9xl">70%</p>
+            <p className="font-display text-8xl leading-none font-semibold text-sun sm:text-9xl">
+              70%
+            </p>
             <p className="mt-4 text-lg leading-snug font-semibold">
               of transformations fail due to people and execution gaps — not process.
             </p>
@@ -198,15 +228,19 @@ function Index() {
               title="One of the rare consultants covering all employee categories, from bottom to top"
               lead={
                 <>
-                  <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink> brings nearly 24 years of HR and operations
-                  leadership. He works in the same week with a crane crew in Urdu and a boardroom in English — which is
-                  where most change efforts either hold together or fall apart.
+                  <LinkedInLink>Omer Younus Khokhar, CHRMP</LinkedInLink> brings nearly 24 years of
+                  HR and operations leadership. He works in the same week with a crane crew in Urdu
+                  and a boardroom in English — which is where most change efforts either hold
+                  together or fall apart.
                 </>
               }
             />
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Leadership experience across">
               {COMPANIES.map((c) => (
-                <li key={c} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-primary">
+                <li
+                  key={c}
+                  className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-primary"
+                >
                   {c}
                 </li>
               ))}
@@ -269,6 +303,18 @@ function Index() {
         </Container>
       </section>
 
+      <DashboardBand
+        image={IMAGES.dashWorkforce}
+        eyebrow="HR dashboards"
+        title="Your whole workforce on one screen"
+        lead="We build HR dashboards that leaders actually open: headcount by tier, attrition, engagement and open roles, in Power BI, Tableau or Excel."
+      >
+        <TopicBadge target={{ kind: "advisory", hash: "hris" }}>HRIS implementation</TopicBadge>
+        <TopicBadge target={{ kind: "program", id: "hr-analytics" }}>
+          HR Analytics Training
+        </TopicBadge>
+      </DashboardBand>
+
       {/* Model */}
       <section className="py-16 sm:py-20">
         <Container>
@@ -293,10 +339,13 @@ function Index() {
           />
           <div className="min-w-0">
             <Eyebrow>Internationally recognised</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold text-primary">A first for Pakistan — South Asia winner, 2026</h2>
+            <h2 className="mt-3 text-3xl font-semibold text-primary">
+              A first for Pakistan — South Asia winner, 2026
+            </h2>
             <p className="mt-4 text-base leading-relaxed text-foreground/80">
-              Recognised by Wealth & Finance International (UK) as Best Execution-Based HR Transformation Consultancy and
-              for Excellence in Organizational Change Management across South Asia.
+              Recognised by Wealth & Finance International (UK) as Best Execution-Based HR
+              Transformation Consultancy and for Excellence in Organisational Change Management
+              across South Asia.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button asChild className="rounded-full">
