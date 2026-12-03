@@ -110,16 +110,6 @@ const PHOTOS: {
   topic: string;
 }[] = [
   {
-    image: IMAGES.hall,
-    title: "A full hall of site workers",
-    text: "Large-group sessions for site and plant staff, delivered in everyday Urdu so nothing is lost in translation.",
-    links: [
-      { label: "Teamwork for crews", target: { kind: "program", id: "crew-teamwork" } },
-      { label: "Safety communication", target: { kind: "program", id: "safety-communication" } },
-    ],
-    topic: "Large-group session for site and plant staff",
-  },
-  {
     image: IMAGES.driver,
     title: "Driver safety at the Sherry Associates kick-off",
     text: "Pre-trip checks and on-road discipline for the Magnum ice cream distribution team at Sherry Associates, taught with visual Urdu checklists drivers keep using after the session.",
@@ -142,21 +132,24 @@ const PHOTOS: {
     ],
     topic: "Small-crew briefing with supervisors (like the Unilever Magnum session)",
   },
+  {
+    image: IMAGES.siteSession,
+    title: "Working session with a mixed project team",
+    text: "A working session with a Chinese and Pakistani project team, keeping instructions clear across languages and roles.",
+    links: [
+      { label: "Clear instructions", target: { kind: "program", id: "clear-instructions" } },
+      { label: "Communication skills", target: { kind: "program", id: "communication-skills" } },
+    ],
+    topic: "Working session for a mixed-language project team",
+  },
 ];
 
 const MORE_PHOTOS: { image: SiteImage; caption: string }[] = [
-  { image: IMAGES.safetyHall, caption: "Safety session for a full hall of site workers" },
-  { image: IMAGES.classroom, caption: "Classroom session for site workers, with Urdu slides" },
-  {
-    image: IMAGES.siteSession,
-    caption: "Working session with a Chinese and Pakistani project team",
-  },
   { image: IMAGES.siteGroup, caption: "With the project team outside their site office" },
   {
     image: IMAGES.busDepot,
     caption: "On site with a transport operations team at their bus depot",
   },
-  { image: IMAGES.podium, caption: "Speaking from the podium" },
 ];
 
 function WorkforcePage() {
@@ -182,9 +175,9 @@ function WorkforcePage() {
         }
         aside={
           <ZoomImage
-            image={IMAGES.safetyHall}
+            image={IMAGES.hall}
             priority
-            caption="Omer Younus Khokhar addressing a full hall of site workers on safety"
+            caption="A full training hall of site workers listening to Omer Younus Khokhar"
             className="aspect-video w-full"
           />
         }
@@ -299,7 +292,7 @@ function WorkforcePage() {
             ))}
           </div>
           <h3 className="mt-14 text-2xl font-semibold text-primary">More from recent sessions</h3>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
             {MORE_PHOTOS.map((p) => (
               <li key={p.caption} className="min-w-0">
                 <ZoomImage

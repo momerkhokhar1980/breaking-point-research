@@ -225,12 +225,7 @@ function InsightsPage() {
           />
           <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="min-w-0">
-              <ZoomImage
-                image={IMAGES.award}
-                caption="Proudly a first for Pakistan — a South Asia winner, 2026 (Wealth & Finance International)"
-                className="aspect-[1024/572] w-full"
-              />
-              <ol className="mt-6 grid gap-4">
+              <ol className="grid gap-4">
                 {AWARDS.map((a) => (
                   <li key={a.title}>
                     <a

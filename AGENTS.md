@@ -38,3 +38,4 @@ use the editor.
 - Brand rule: FlexiHR is never mentioned anywhere on the site.
 - HR dashboard visuals render through `DashboardBand` (`src/components/site/DashboardBand.tsx`), which always labels them as illustrative sample figures. Why: the dashboards are generated illustrations, not client results.
 - Wealth & Finance award wording and links follow the official winner page constant `WF_WINNER_URL` in `src/routes/insights-awards.tsx`. Why: award claims must match the verifiable source.
+- Each `IMAGES` picture is used in exactly one place across the site (brand marks `logo` and `wfMark` excepted); `src/test/images.test.ts` enforces it. Why: the owner does not want repeated pictures.

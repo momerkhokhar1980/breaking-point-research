@@ -452,9 +452,9 @@ function TrainingPage() {
       <section className="pb-4">
         <Container className="grid items-center gap-10 lg:grid-cols-2">
           <ZoomImage
-            image={IMAGES.driver}
-            caption="Driver safety session at the Sherry Associates kick-off (Magnum ice cream distribution), delivered with Urdu checklists"
-            className="aspect-[998/557] w-full"
+            image={IMAGES.classroom}
+            caption="Classroom session for site workers, with Urdu slides"
+            className="aspect-[4/3] w-full"
           />
           <div className="min-w-0">
             <SectionHeading
