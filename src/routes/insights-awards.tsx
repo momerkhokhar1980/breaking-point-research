@@ -4,6 +4,7 @@ import { ArrowUpRight, Award, Linkedin } from "lucide-react";
 import { EmailActions, LinkedInLink } from "@/components/site/EmailActions";
 import { Card, Container, PageHero, SectionHeading } from "@/components/site/Section";
 import { TopicBadge, type Target } from "@/components/site/TargetLink";
+import { ContactPrompt } from "@/components/site/ContactPath";
 import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
 import { IMAGES } from "@/lib/images";
@@ -297,6 +298,8 @@ function InsightsPage() {
           </div>
         </Container>
       </section>
+
+      <ContactPrompt />
     </>
   );
 }

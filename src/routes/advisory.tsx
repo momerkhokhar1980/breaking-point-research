@@ -6,6 +6,7 @@ import { LeafDot } from "@/components/site/Leaf";
 import { ScopeBuilder } from "@/components/site/ScopeBuilder";
 import { Card, Container, PageHero, SectionHeading } from "@/components/site/Section";
 import { TopicBadge } from "@/components/site/TargetLink";
+import { ContactPrompt } from "@/components/site/ContactPath";
 import { DashboardBand } from "@/components/site/DashboardBand";
 import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
@@ -305,6 +306,8 @@ function AdvisoryPage() {
           </div>
         </Container>
       </section>
+
+      <ContactPrompt />
     </>
   );
 }

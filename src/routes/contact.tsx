@@ -3,6 +3,7 @@ import { Copy, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
+import { Faq, NextSteps } from "@/components/site/ContactPath";
 import { copyBrief, EmailLink, LinkedInLink } from "@/components/site/EmailActions";
 import { Card, Container, PageHero, SectionHeading } from "@/components/site/Section";
 import { TopicBadge } from "@/components/site/TargetLink";
@@ -410,13 +411,18 @@ function ContactPage() {
           <SectionHeading
             eyebrow="Inquiry"
             title="Tell us what you need"
-            lead="Fill this in and we'll build the email for you. It opens in your own email app, ready to send."
+            lead={`Fill this in and we'll build the email for you. It opens in your own email app, ready to send, and we reply ${SITE.replyTime}.`}
           />
+          <NextSteps className="mt-10" />
           <div className="mt-10">
             <InquiryForm />
           </div>
         </Container>
       </section>
+
+      <div className="mt-16">
+        <Faq />
+      </div>
     </>
   );
 }

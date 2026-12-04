@@ -4,6 +4,7 @@ import classroom from "@/assets/workers-classroom-session.jpg.asset.json";
 import dashChange from "@/assets/hr-dashboard-transformation-tracker.jpg.asset.json";
 import dashTraining from "@/assets/hr-dashboard-training-impact.jpg.asset.json";
 import dashWorkforce from "@/assets/hr-dashboard-workforce-overview.jpg.asset.json";
+import strategySession from "@/assets/executive-strategy-session.jpg.asset.json";
 import globalAward from "@/assets/global-awards-winner-2026-27.png.asset.json";
 import podium from "@/assets/omer-podium-talk.jpg.asset.json";
 import safetyHall from "@/assets/safety-hall-session.jpg.asset.json";
@@ -70,6 +71,12 @@ export const IMAGES = {
     width: 1600,
     height: 900,
     alt: "A full training hall of site workers listening to Omer Younus Khokhar",
+  },
+  strategySession: {
+    url: strategySession.url,
+    width: 1920,
+    height: 1434,
+    alt: "Omer Younus Khokhar presenting business strategy to a room of managers in a bright city office",
   },
   safetyHall: {
     url: safetyHall.url,

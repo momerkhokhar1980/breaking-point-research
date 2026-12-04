@@ -3,6 +3,7 @@ import { ArrowRight, Award, BarChart3, HardHat, PencilRuler, Wallet } from "luci
 import type { ReactNode } from "react";
 
 import { EmailActions, LinkedInLink } from "@/components/site/EmailActions";
+import { ContactPrompt, Faq, NextSteps } from "@/components/site/ContactPath";
 import { DashboardBand } from "@/components/site/DashboardBand";
 import { ModelDiagram } from "@/components/site/ModelDiagram";
 import { Container, Eyebrow, SectionHeading } from "@/components/site/Section";
@@ -157,9 +158,9 @@ function Index() {
 
           <div className="relative min-w-0">
             <ZoomImage
-              image={IMAGES.safetyHall}
+              image={IMAGES.strategySession}
               priority
-              caption="Omer Younus Khokhar addressing a full hall of site workers on safety"
+              caption="Omer Younus Khokhar leading a business strategy session with a management team"
               className="aspect-[4/3] w-full rounded-2xl shadow-lift"
             />
             <TargetLink
@@ -183,11 +184,11 @@ function Index() {
       {/* Key facts */}
       <section className="-mt-12">
         <Container>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-soft lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary-foreground/20 shadow-lift lg:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.value} className="min-w-0 bg-card px-5 py-5 sm:px-6 sm:py-6">
-                <dt className="font-display text-xl font-semibold text-primary sm:text-2xl">{s.value}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">{s.label}</dd>
+              <div key={s.value} className="min-w-0 bg-primary px-5 py-5 sm:px-6 sm:py-6">
+                <dt className="font-display text-xl font-semibold text-sun sm:text-2xl">{s.value}</dt>
+                <dd className="mt-1 text-sm text-primary-foreground/90">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -407,29 +408,20 @@ function Index() {
         </Container>
       </section>
 
-      {/* Closing call */}
-      <section className="pt-16 sm:pt-20">
+      <Faq />
+
+      {/* What happens next */}
+      <section className="py-16 sm:py-24">
         <Container>
-          <div className="grid items-center gap-6 rounded-3xl bg-primary p-8 text-primary-foreground sm:p-12 lg:grid-cols-[minmax(0,1fr)_auto]">
-            <div className="min-w-0">
-              <h2 className="text-3xl font-semibold text-balance sm:text-4xl">
-                Tell us what your people need next
-              </h2>
-              <p className="mt-3 max-w-xl text-base text-primary-foreground/85">
-                Share your teams, your site and your timeline. We reply with a tailored plan and a
-                price that fits your budget.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="sun" size="lg" className="rounded-full">
-                <Link to="/contact" hash="inquiry">
-                  Send an inquiry <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          <SectionHeading
+            eyebrow="Getting started"
+            title="Three steps from first message to a clear plan"
+          />
+          <NextSteps className="mt-10" />
         </Container>
       </section>
+
+      <ContactPrompt />
     </>
   );
 }

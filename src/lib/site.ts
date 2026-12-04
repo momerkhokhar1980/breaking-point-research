@@ -6,6 +6,8 @@ export const SITE = {
   tagline: "Center Of Workforce Excellence",
   motto: "Equipping People. Empowering Leaders. Enhancing Performance.",
   lead: "Omer Younus Khokhar, CHRMP",
+  /** How quickly inquiries are answered, as stated by the principal lead. */
+  replyTime: "within 48 hours",
   emailPrimary: "info@hrocentra.com",
   emailLead: "oyk@hrocentra.com",
   phones: [

@@ -8,7 +8,7 @@ import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
 import { programTitle, type TierId } from "@/lib/catalog";
 import { IMAGES, type SiteImage } from "@/lib/images";
-import { inquiryBrief } from "@/lib/site";
+import { inquiryBrief, SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/workforce")({
   head: () => ({
@@ -145,6 +145,7 @@ const PHOTOS: {
 ];
 
 const MORE_PHOTOS: { image: SiteImage; caption: string }[] = [
+  { image: IMAGES.safetyHall, caption: "Addressing a full hall of site workers on safety" },
   { image: IMAGES.siteGroup, caption: "With the project team outside their site office" },
   {
     image: IMAGES.busDepot,
@@ -292,7 +293,7 @@ function WorkforcePage() {
             ))}
           </div>
           <h3 className="mt-14 text-2xl font-semibold text-primary">More from recent sessions</h3>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {MORE_PHOTOS.map((p) => (
               <li key={p.caption} className="min-w-0">
                 <ZoomImage
@@ -312,7 +313,8 @@ function WorkforcePage() {
           <div className="min-w-0">
             <h2 className="text-2xl font-semibold sm:text-3xl">Need a topic that isn't listed?</h2>
             <p className="mt-2 max-w-xl text-sm text-primary-foreground/85">
-              Every program can be rebuilt around your crews, your site and your language mix.
+              Every program can be rebuilt around your crews, your site and your language mix. We
+              reply {SITE.replyTime}.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -323,6 +325,16 @@ function WorkforcePage() {
                 hash="program-custom"
               >
                 Custom-tailored topic <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-full bg-card text-primary hover:bg-card/90 hover:text-primary"
+            >
+              <Link to="/contact" hash="inquiry">
+                Send an inquiry
               </Link>
             </Button>
           </div>

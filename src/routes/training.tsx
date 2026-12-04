@@ -6,6 +6,7 @@ import { GreenRoadmap, GreenRoiEstimator } from "@/components/site/GreenHr";
 import { LeafDot } from "@/components/site/Leaf";
 import { Card, Container, Eyebrow, PageHero, SectionHeading } from "@/components/site/Section";
 import { TopicBadge } from "@/components/site/TargetLink";
+import { ContactPrompt } from "@/components/site/ContactPath";
 import { DashboardBand } from "@/components/site/DashboardBand";
 import { ZoomImage } from "@/components/site/ZoomImage";
 import { Button } from "@/components/ui/button";
@@ -484,6 +485,8 @@ function TrainingPage() {
           </div>
         </Container>
       </section>
+
+      <ContactPrompt />
     </>
   );
 }

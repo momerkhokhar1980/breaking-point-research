@@ -111,6 +111,7 @@
   --mint: oklch(0.972 0.03 165);
   --glow: oklch(0.975 0.045 95);
   --gradient-sunlit: linear-gradient(135deg, var(--mint) 0%, oklch(1 0 0) 45%, var(--glow) 100%);
+  --gradient-cta: linear-gradient(120deg, var(--primary) 0%, oklch(0.38 0.14 250) 55%, oklch(0.42 0.1 195) 100%);
   --gradient-brand: linear-gradient(120deg, var(--primary) 0%, var(--lagoon) 60%, var(--leaf) 100%);
   --shadow-soft: 0 18px 40px -22px color-mix(in oklab, var(--primary) 35%, transparent);
   --shadow-lift: 0 28px 60px -28px color-mix(in oklab, var(--leaf-deep) 45%, transparent);
@@ -209,6 +210,10 @@
 
 @utility bg-sunlit {
   background-image: var(--gradient-sunlit);
+}
+
+@utility bg-cta {
+  background-image: var(--gradient-cta);
 }
 
 @utility bg-brand {
