@@ -41,3 +41,5 @@ use the editor.
 - Each `IMAGES` picture is used in exactly one place across the site (brand marks `logo` and `wfMark` excepted); `src/test/images.test.ts` enforces it. Why: the owner does not want repeated pictures.
 - Reader questions and the "what happens next" steps live in `src/lib/faq.ts`, the reply time in `SITE.replyTime`; pages show them through `Faq`, `NextSteps` and `ContactPrompt` (`src/components/site/ContactPath.tsx`), and every page except Contact ends with a contact prompt. Why: one source for answers and the reply promise.
 - Site pictures are only photos the owner supplies; never generate pictures for the site. Why: the owner declined created pictures.
+
+- Shared theme colors, gradients and shadows stay in `src/styles.css`; components use semantic tokens. Why: one theme change reaches every page without changing content or behavior.
